@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import LiquidImage from './LiquidImage';
-import { useScrollReveal, fadeUpVariants, slideLeftVariants, slideRightVariants, fadeInVariants } from '../hooks/useScrollReveal';
+import { useScrollReveal, fadeUpVariants, slideLeftVariants, slideRightVariants } from '../hooks/useScrollReveal';
 
 import top from '../assets/image/bilal-mansuri-EE0DOgXztcY-unsplash.jpg';
 import left from '../assets/image/kam-idris-hYb7kbu4x7E-unsplash.jpg';

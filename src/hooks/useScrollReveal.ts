@@ -1,5 +1,7 @@
 import { useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { useInView, type Variants } from 'framer-motion';
+
+export const revealEase = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Returns { ref, inView } — attaches a ref to your element and reports
@@ -12,17 +14,17 @@ export function useScrollReveal(threshold = 0.15) {
 }
 
 /** Standard "fade up" variant set for motion.div */
-export const fadeUpVariants = {
+export const fadeUpVariants: Variants = {
   hidden: { opacity: 0, y: 48 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1], delay },
+    transition: { duration: 0.85, ease: revealEase, delay },
   }),
 };
 
 /** "Fade in" — no y shift */
-export const fadeInVariants = {
+export const fadeInVariants: Variants = {
   hidden: { opacity: 0 },
   visible: (delay = 0) => ({
     opacity: 1,
@@ -31,27 +33,27 @@ export const fadeInVariants = {
 };
 
 /** Slide in from left */
-export const slideLeftVariants = {
+export const slideLeftVariants: Variants = {
   hidden: { opacity: 0, x: -60 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay },
+    transition: { duration: 0.9, ease: revealEase, delay },
   }),
 };
 
 /** Slide in from right */
-export const slideRightVariants = {
+export const slideRightVariants: Variants = {
   hidden: { opacity: 0, x: 60 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay },
+    transition: { duration: 0.9, ease: revealEase, delay },
   }),
 };
 
 /** Stagger container */
-export const staggerContainer = {
+export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.1, delayChildren: 0.1 },

@@ -32,7 +32,6 @@ export default function LiquidImage({
   const rafRef = useRef<number | null>(null);
 
   const [loaded, setLoaded] = useState(false);
-  const [active, setActive] = useState(false);
 
   // Track cursor in image-space pixels
   const cursor = useRef({ x: 0, y: 0 });
@@ -158,7 +157,6 @@ export default function LiquidImage({
     const rect = containerRef.current?.getBoundingClientRect();
     if (rect) cursor.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     targetStrength.current = 1;
-    setActive(true);
     startLoop();
   };
 
@@ -167,7 +165,6 @@ export default function LiquidImage({
     startLoop(); // keep going so fade-out plays
     // We'll setActive(false) once strength reaches 0
     // (loop stops itself, no extra cleanup needed)
-    setActive(false);
   };
 
   // Cleanup on unmount

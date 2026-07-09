@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useMotionValue, useTransform, useSpring, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useMotionValue, useTransform, useSpring, type Variants } from 'framer-motion';
 import headImg from '../assets/image/spacejoy-9M66C_w_ToM-unsplash.jpg';
+import { revealEase } from '../hooks/useScrollReveal';
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,19 +40,19 @@ export default function Hero() {
   };
 
   // Stagger variants for the text content
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: { staggerChildren: 0.12, delayChildren: 0.4 },
     },
   };
 
-  const fadeUp = {
+  const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: revealEase } },
   };
 
-  const fadeIn = {
+  const fadeIn: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { duration: 1, ease: 'easeOut' } },
   };
@@ -82,7 +83,7 @@ export default function Hero() {
               alt="Architecture"
               initial={{ opacity: 0, scale: 1.1 }}
               animate={{ opacity: 1, scale: 1.08 }}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1.4, ease: revealEase }}
             />
           </motion.div>
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { revealEase } from '../hooks/useScrollReveal';
 
 const navLinks = ['Home', 'About', 'Projects'];
 
@@ -11,7 +12,7 @@ export default function Navbar() {
       className="w-full fixed top-0 left-0 right-0 z-50 bg-white/30 backdrop-blur-sm border-b border-black/5"
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+      transition={{ duration: 0.7, ease: revealEase, delay: 0.2 }}
     >
       <nav className="w-full flex flex-row mx-auto px-6 md:px-10 h-14 items-center justify-between">
         {/* Logo */}
@@ -71,7 +72,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: revealEase }}
           >
             <ul className="bg-white border-t border-black/5 flex flex-col px-6 py-4 gap-4">
               {navLinks.map((link, i) => (

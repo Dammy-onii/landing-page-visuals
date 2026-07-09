@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import PlaceholderImage from './PlaceholderImage';
-import { useScrollReveal, fadeUpVariants, staggerContainer } from '../hooks/useScrollReveal';
+import { useScrollReveal, fadeUpVariants, revealEase, staggerContainer } from '../hooks/useScrollReveal';
 
 const projects = [
   {
@@ -67,7 +67,7 @@ export default function CurrentProjects() {
                 <motion.div
                   className="w-full"
                   whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, ease: revealEase }}
                 >
                   <PlaceholderImage aspectRatio="4/3" label={project.title} />
                 </motion.div>

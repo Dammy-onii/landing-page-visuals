@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import PlaceholderImage from './PlaceholderImage';
-import { useScrollReveal, fadeUpVariants, fadeInVariants } from '../hooks/useScrollReveal';
+import { useScrollReveal, fadeUpVariants, fadeInVariants, revealEase } from '../hooks/useScrollReveal';
 
 export default function Land() {
   const { ref, inView } = useScrollReveal(0.1);
@@ -13,7 +13,7 @@ export default function Land() {
           className="absolute inset-0 w-full h-full"
           initial={{ opacity: 0, scale: 1.06 }}
           animate={inView ? { opacity: 0.7, scale: 1 } : { opacity: 0, scale: 1.06 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.2, ease: revealEase }}
         >
           <PlaceholderImage
             className="absolute inset-0 w-full h-full"
@@ -72,7 +72,7 @@ export default function Land() {
               className="font-display text-[clamp(5rem,18vw,16rem)] text-white leading-none"
               initial={{ y: '100%', opacity: 0 }}
               animate={inView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+              transition={{ duration: 1, ease: revealEase, delay: 0.2 }}
             >
               Land
             </motion.h2>
